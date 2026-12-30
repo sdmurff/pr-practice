@@ -1,0 +1,8 @@
+{
+  "name": "pr-practice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "dev": "node serve.mjs", "test": "node --test" }
+}
