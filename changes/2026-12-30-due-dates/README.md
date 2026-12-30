@@ -16,19 +16,12 @@
 
 ## Flow: how the list decides what to show
 
-```mermaid
-flowchart LR
-  subgraph Today
-    direction TB
-    A1[Get the tasks] --> A2[Put them in the order they were added] --> A3[Show the task and the person]
-  end
-  subgraph After
-    direction TB
-    B1[Get the tasks] --> B2["2 ~ Put the soonest due first"] --> B3{"1 + Is it past its due date?"}
-    B3 -->|Yes| B4["+ Show Overdue in red"]
-    B3 -->|No| B5["+ Show the days left"]
-  end
-```
+| | Today | After |
+|---|---|---|
+| **First** | Get the tasks | Get the tasks |
+| **Then** | Put them in the order they were added | `2 ~` Put the soonest due first, and no due date last |
+| **Then** | Show the task and the person | Show the task and the person |
+| **Last** | | `1 +` Past its due date? Show **Overdue** in red. If not, show the days left |
 
 ## Schema
 
