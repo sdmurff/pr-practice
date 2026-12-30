@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+!.env.sample
+.claude/settings.local.json
+.mockups/
+.specs/
+.bugs/
+.tours/

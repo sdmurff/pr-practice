@@ -1,0 +1,101 @@
+---
+name: onboard
+description: Get a student ready to build on this app. Works out their computer and coding tool, fixes what is missing, teaches them what they inherited, and takes them through one small practice change to an open pull request. Use the first time someone opens the project, on a new computer, or when the user says "/onboard", "$onboard", "set me up", "help me get started", "I just joined", or "is my setup right".
+---
+
+# onboard, from a fresh clone to a first change
+
+The student may be new to git, to this app, or to both. Do the work, explain each step in a sentence, and
+ask only what you cannot find out. Never ask them to paste a password or key into the chat.
+
+**Do everything you can yourself.** Stop only for what needs their hands: a sign-in, a laptop password, an installer window, or the
+keys from their mentor. Each time, say exactly what to click, wait, and then check that it worked. Never say a step is done because they said so.
+
+**It can be stopped at any point.** Every step below checks first and skips what is already done, so start from the top each time.
+If they have finished before on this computer, do steps 1 and 2 and stop.
+
+## 1. Get the computer ready
+
+They should be here because they typed `foundry`. Run `node scripts/foundry.mjs check`. If it does not say `ok`, stop: have them close
+this and paste the line their mentor sent, which signs them in to the Foundry's Claude account. **Client work never happens on a personal
+one.** The rule in one line: everything in `~/foundry` uses the Foundry account, and nothing else does.
+
+Then, in order:
+
+1. **`node scripts/doctor.mjs`.** `FIX` lines come first: the app cannot run without them. `note` lines are for some skills. Show one short list
+   of what is missing and what each is for, ask once, and install it all. Docker Desktop has its own installer: open its page, tell them which
+   file, and wait until `docker info` answers. On Windows it may ask to restart. Say that typing `foundry` afterward comes back here.
+2. **Keys.** The team shares one set. If the doctor says some are missing, tell them: "Ask your mentor or a teammate for the keys. They run
+   `node scripts/keys.mjs share` and AirDrop you the file, or hand it over on a USB stick. Put it in Downloads." Run
+   `node scripts/keys.mjs take --wait`, which picks it up when it arrives. Never by chat, Slack, email or GitHub. While waiting, do step 3 of the
+   next part, "Teach them what they inherited". If nobody can send them today, go on with whatever runs without them, and say what does not.
+3. **Install the packages,** with the command in `checks.json`.
+4. **Start the app** with `npm run dev` in the background. If it has a database, that starts the local one, fills it and writes its settings.
+   The first time takes a few minutes. Say so.
+5. **See it work.** Open it with `node scripts/foundry.mjs chrome <address>`, sign in as the demo person in `HANDOFF.md`, and finish the main job once.
+6. **`node scripts/foundry.mjs done --url <address>`.** It checks the computer again and that the app answers. Only its `ok` means ready. Until then,
+   typing `foundry` brings them back here.
+
+**In the Foundry Chrome profile,** have them name it "Foundry", pick a color unlike their own, and sign in to GitHub there.
+
+**When something fails twice,** stop trying variations. Say what failed, in one line they can send their mentor, and do the next thing that does not need it.
+
+## 2. Check the tool
+
+Work out which tool you are running in. Ask if you cannot tell.
+
+| Tool | How to start a skill | Check this |
+|---|---|---|
+| **Claude Code, terminal** | `/open-pr` | It was opened by typing `foundry` |
+| **Claude Code, VS Code, desktop app or cloud** | | Not for client work: they use whichever account is signed in there. Edit files in any editor, and run Claude in its terminal with `foundry` |
+| **Codex, terminal, editor or app** | `$open-pr`, or `/skills` | For client work, only on an account the mentor gave them. The project is trusted, and the hook is approved once: type `/hooks` and read it first. Until then the guard does not run. Codex also asks before it writes to git or starts the app's server: approve those. If it cannot ask, it fails with "operation not permitted" |
+| **Anything else** | "Follow `.agents/skills/open-pr/SKILL.md`" | It reads `AGENTS.md`. The guard does not run, but the checks before a push and on GitHub still do |
+
+**Prove the guard works:** make a branch-safe test by running `git push --dry-run origin HEAD:main`. It should
+be refused with a message about pull requests, before git runs it. If it is not, say so and find out why.
+
+## 3. Teach them what they inherited
+
+Read `HANDOFF.md`, `FOUNDATION.md`, `field/FIELD.md` and the main folders. Then tell them, in about ten
+plain lines: who uses this app, what those people need to finish, what is real and what is simulated, the
+hard part, and what is theirs now.
+
+**On a Mac with Claude Code, set up `listen` now,** not five minutes before their first client call: run its `check`,
+then have them do the click-through below with `/listen solo` on, saying what they like and what confuses them.
+Their remarks make good first tasks. Anywhere else, show them how to save a transcript from the team's
+meeting tool. If setup takes more than ten minutes, make it a task and go on.
+
+With the app running, have **them** click through "See it in ten minutes". Then ask three questions, one at a
+time, and explain what they miss:
+
+1. Who is this for, and what were they doing before it existed?
+2. Where does the information on the main screen come from?
+3. Which part would you be most careful about changing, and why?
+
+## 4. One small change, all the way through
+
+Use a practice change from `HANDOFF.md`. If none is left, pick something real and tiny with them: a label, a spacing problem, a missing message. Something you can see
+on the screen. Then go through the whole route once:
+
+1. `git switch -c <short-name>`.
+2. Find the file together. Show how you found it.
+3. Change it and look at it in the app.
+4. Commit, then use the `open-pr` skill. It opens the pull request and makes their first "What changed" page. Go through it with them:
+   Today next to After, the number on the picture and the line in the code it stands for. This is how every change
+   on this team is reviewed.
+5. Their teammate reviews it, and they review the teammate's.
+
+They are started when that pull request is merged. Tell them what comes next: the first task under "Yours
+now" in `HANDOFF.md`, beginning with the `spec` skill if it is more than a small fix.
+
+## Updating the pack
+
+The kit improves. To bring in the latest, on a branch:
+
+```
+git clone --depth 1 https://github.com/ai-foundry-byu/agent-team-kit <a temporary folder>
+node <that folder>/student-build/install.mjs .
+```
+
+It replaces only files nobody here has edited, and lists the ones it kept. Submit the result like any other
+change.

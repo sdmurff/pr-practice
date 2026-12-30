@@ -1,0 +1,13 @@
+# Changes to these need the mentor's approval. Everything else needs any one teammate.
+/.github/            @sdmurff
+/.githooks/          @sdmurff
+/scripts/hooks/      @sdmurff
+/scripts/checks.mjs  @sdmurff
+/.claude/settings.json @sdmurff
+/.codex/             @sdmurff
+/checks.json         @sdmurff
+/AGENTS.md           @sdmurff
+/CLAUDE.md           @sdmurff
+**/migrations/       @sdmurff
+/data-changes/       @sdmurff
+/database.json       @sdmurff
