@@ -1,0 +1,12 @@
+{
+  "base": "67b3fd3e52f9b32a68e79f04e10ccc7dba0c4eb6",
+  "head": "67b3fd3e52f9b32a68e79f04e10ccc7dba0c4eb6",
+  "saved": "2026-12-30",
+  "files": {
+    "app.js": "1a35bd752d84cac0b1e422cffc07830778352c13",
+    "style.css": "b67a449ac75bdbd3fb3d5ca4ef6a8678336ed179",
+    "tasks.js": "9a4836ecb60c4236c59772e7af6b57be72b39ae6",
+    "tasks.test.js": "fe944f3632aefa94fd57b704f93f72c1ca4f69dd",
+    "migrations/0002_due_date.sql": "57474cbce5bb42dc4c3733834cde63929259b7f8"
+  }
+}
