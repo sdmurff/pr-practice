@@ -10,13 +10,14 @@ export const tasks = [
   { id: 4, title: "Plan the spring demo", who: "Dee", due: day(-2) },
 ];
 
-export const isOverdue = (t) => t.due !== null && t.due <= day();
+export const isOverdue = (t) => t.due !== null && t.due < day();
 
 /** What the task's label says. */
 export function dueLabel(t) {
   if (t.due === null) return "";
   if (isOverdue(t)) return "Overdue";
   const n = Math.round((t.due - day()) / DAY);
+  if (n === 0) return "Due today";
   return n === 1 ? "Due tomorrow" : `Due in ${n} days`;
 }
 
