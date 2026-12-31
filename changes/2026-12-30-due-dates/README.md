@@ -5,7 +5,7 @@
 1 screen · 2 parts changed · 1 table changed
 
 ## What changed
-1. `+` A label on each task that has a due date: Overdue, Due tomorrow, or Due in 5 days.
+1. `+` A label on each task that has a due date: Overdue, Due today, Due tomorrow, or Due in 5 days.
 2. `~` The order. The most urgent task is first, and tasks with no due date are last.
 
 ## Screen
@@ -21,7 +21,7 @@
 | **First** | Get the tasks | Get the tasks |
 | **Then** | Put them in the order they were added | `2 ~` Put the soonest due first, and no due date last |
 | **Then** | Show the task and the person | Show the task and the person |
-| **Last** | | `1 +` Past its due date? Show **Overdue** in red. If not, show the days left |
+| **Last** | | `1 +` Past its due date? Show **Overdue** in red. If not, show Due today or the days left |
 
 ## Schema
 
